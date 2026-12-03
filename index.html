@@ -613,163 +613,234 @@
 
     <h3>📚 新增季收</h3>
 
-    <select id="seasonStudent">
-      <option value="">請選擇學生</option>
-    </select>
+<div class="form-group">
 
-    <select id="seasonPeriod">
-      <option value="">請選擇期別</option>
-      <option value="第1期">第1期</option>
-      <option value="第2期">第2期</option>
-      <option value="第3期">第3期</option>
-      <option value="第4期">第4期</option>
-      <option value="第5期">第5期</option>
-      <option value="第6期">第6期</option>
-      <option value="第7期">第7期</option>
-      <option value="第8期">第8期</option>
-      <option value="第9期">第9期</option>
-      <option value="第10期">第10期</option>
-    </select>
+  <label for="seasonStudent">👤 學生</label>
 
-    <select id="seasonTeacher">
-  <option value="">請選擇老師</option>
-  <option value="政儒 老師">政儒 老師</option>
-  <option value="叮噹 老師">叮噹 老師</option>
-  <option value="卓杰 老師">卓杰 老師</option>
-  <option value="林沖 老師">林沖 老師</option>
-  <option value="Bonnie 老師">Bonnie 老師</option>
-  <option value="Sandy 老師">Sandy 老師</option>
-  <option value="Frank 老師">Frank 老師</option>
-  <option value="Ariel 老師">Ariel 老師</option>
-  <option value="Flora 老師">Flora 老師</option>
-  <option value="Amanda 老師">Amanda 老師</option>
-</select>
-
-    <div id="seasonClassDays" style="margin-top:12px; margin-bottom:12px;">
-
-  <div style="margin-bottom:6px;">
-    📆 上課日
-  </div>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期一">
-    星期一
-  </label>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期二">
-    星期二
-  </label>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期三">
-    星期三
-  </label>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期四">
-    星期四
-  </label>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期五">
-    星期五
-  </label>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期六">
-    星期六
-  </label>
-
-  <label>
-    <input type="checkbox" name="seasonClassDay" value="星期日">
-    星期日
-  </label>
+  <select id="seasonStudent">
+    <option value="">請選擇學生</option>
+  </select>
 
 </div>
 
-    <label style="display:block; margin-bottom:12px;">
-  <input type="checkbox" id="seasonTextbook">
-  📖 教材
-</label>
+<div class="form-group">
 
-    <select id="seasonBook">
-  <option value="">請選擇冊數</option>
-  <option value="A1">A1</option>
-  <option value="A2">A2</option>
-  <option value="A3">A3</option>
-  <option value="B1">B1</option>
-  <option value="Book2">Book2</option>
-  <option value="Book3">Book3</option>
-  <option value="Book4">Book4</option>
-  <option value="Book5">Book5</option>
-  <option value="Book6">Book6</option>
-  <option value="Book7">Book7</option>
-</select>
+  <label for="seasonPeriod">📚 期別</label>
 
-    <input
-  type="text"
-  id="seasonTextbookInfo"
-  placeholder="教材冊數及金額，例如：Book4/1600"
->
+  <select id="seasonPeriod">
+    <option value="">請選擇期別</option>
+    <option value="第1期">第1期</option>
+    <option value="第2期">第2期</option>
+    <option value="第3期">第3期</option>
+    <option value="第4期">第4期</option>
+    <option value="第5期">第5期</option>
+    <option value="第6期">第6期</option>
+    <option value="第7期">第7期</option>
+    <option value="第8期">第8期</option>
+    <option value="第9期">第9期</option>
+    <option value="第10期">第10期</option>
+    <option value="第11期">第11期</option>
+    <option value="第12期">第12期</option>
+    <option value="第13期">第13期</option>
+    <option value="第14期">第14期</option>
+    <option value="第15期">第15期</option>
+    <option value="第16期">第16期</option>
+    <option value="第17期">第17期</option>
+    <option value="第18期">第18期</option>
+    <option value="第19期">第19期</option>
+    <option value="第20期">第20期</option>
+  </select>
 
-    <textarea
-  id="seasonNote"
-  placeholder="備註"
-  rows="3"
-></textarea>
-    
-    <input
-      type="date"
-      id="seasonStartDate"
-      placeholder="開始日期"
-    >
+</div>
 
-    <input
-      type="date"
-      id="seasonEndDate"
-      placeholder="結束日期"
-      readonly
-    >
+<div class="form-group">
 
-    <input
-      type="number"
-      id="seasonTotalLessons"
-      placeholder="總堂數"
-      min="1"
-    >
+  <label for="seasonTeacher">👨‍🏫 老師</label>
+
+  <select id="seasonTeacher">
+    <option value="">請選擇老師</option>
+    <option value="政儒 老師">政儒 老師</option>
+    <option value="叮噹 老師">叮噹 老師</option>
+    <option value="卓杰 老師">卓杰 老師</option>
+    <option value="林沖 老師">林沖 老師</option>
+    <option value="史丹利 老師">史丹利 老師</option>
+    <option value="Bonnie 老師">Bonnie 老師</option>
+    <option value="Sandy 老師">Sandy 老師</option>
+    <option value="Frank 老師">Frank 老師</option>
+    <option value="Ariel 老師">Ariel 老師</option>
+    <option value="Flora 老師">Flora 老師</option>
+    <option value="Amanda 老師">Amanda 老師</option>
+  </select>
+
+</div>
+
+<div class="form-group">
+
+  <label>📆 上課日</label>
+
+  <div id="seasonClassDays">
 
     <label>
-      <input
-        type="checkbox"
-        id="seasonBilled"
-      >
-      已開單
+      <input type="checkbox" name="seasonClassDay" value="星期一">
+      星期一
     </label>
 
-    <div style="margin-top:12px;">
+    <label>
+      <input type="checkbox" name="seasonClassDay" value="星期二">
+      星期二
+    </label>
 
-      <button
-        type="button"
-        id="saveSeasonBtn"
-      >
-        儲存
-      </button>
+    <label>
+      <input type="checkbox" name="seasonClassDay" value="星期三">
+      星期三
+    </label>
 
-      <button
-        type="button"
-        id="cancelSeasonBtn"
-      >
-        取消
-      </button>
+    <label>
+      <input type="checkbox" name="seasonClassDay" value="星期四">
+      星期四
+    </label>
 
-    </div>
+    <label>
+      <input type="checkbox" name="seasonClassDay" value="星期五">
+      星期五
+    </label>
+
+    <label>
+      <input type="checkbox" name="seasonClassDay" value="星期六">
+      星期六
+    </label>
+
+    <label>
+      <input type="checkbox" name="seasonClassDay" value="星期日">
+      星期日
+    </label>
 
   </div>
 
 </div>
-      
-    <div class="filters" style="margin-bottom: 20px;">
+
+<div class="form-group">
+
+  <label>
+    <input type="checkbox" id="seasonTextbook">
+    📖 教材
+  </label>
+
+</div>
+
+<div class="form-group">
+
+  <label for="seasonBook">📚 教材冊數</label>
+
+  <select id="seasonBook">
+    <option value="">請選擇冊數</option>
+    <option value="A1">A1</option>
+    <option value="A2">A2</option>
+    <option value="A3">A3</option>
+    <option value="B1">B1</option>
+    <option value="Book2">Book2</option>
+    <option value="Book3">Book3</option>
+    <option value="Book4">Book4</option>
+    <option value="Book5">Book5</option>
+    <option value="Book6">Book6</option>
+    <option value="Book7">Book7</option>
+  </select>
+
+</div>
+
+<div class="form-group">
+
+  <label for="seasonTextbookInfo">💰 教材冊數及金額</label>
+
+  <input
+    type="text"
+    id="seasonTextbookInfo"
+    placeholder="例如：Book4/1600"
+  >
+
+</div>
+
+<div class="form-group">
+
+  <label for="seasonStartDate">📅 開始日期</label>
+
+  <input
+    type="date"
+    id="seasonStartDate"
+  >
+
+</div>
+
+<div class="form-group">
+
+  <label for="seasonEndDate">📅 結束日期</label>
+
+  <input
+    type="date"
+    id="seasonEndDate"
+    readonly
+  >
+
+</div>
+
+<div class="form-group">
+
+  <label for="seasonTotalLessons">🔢 總堂數</label>
+
+  <input
+    type="number"
+    id="seasonTotalLessons"
+    placeholder="請輸入總堂數"
+    min="1"
+  >
+
+</div>
+
+<div class="form-group">
+
+  <label for="seasonNote">📝 備註</label>
+
+  <textarea
+    id="seasonNote"
+    placeholder="可輸入備註"
+    rows="3"
+  ></textarea>
+
+</div>
+
+<div class="form-group">
+
+  <label>
+    <input
+      type="checkbox"
+      id="seasonBilled"
+    >
+    🧾 已開單
+  </label>
+
+</div>
+
+<div style="margin-top:16px;">
+
+  <button
+    type="button"
+    id="saveSeasonBtn"
+  >
+    儲存
+  </button>
+
+  <button
+    type="button"
+    id="cancelSeasonBtn"
+  >
+    取消
+  </button>
+
+</div>
+
+</div>
+
+<div class="filters" style="margin-bottom:20px;">
 
   <select id="seasonGradeFilter">
     <option value="">全部年級</option>
@@ -782,6 +853,48 @@
     <option value="國一">國一</option>
     <option value="國二">國二</option>
     <option value="國三">國三</option>
+    <option value="高一">高一</option>
+    <option value="高二">高二</option>
+    <option value="高三">高三</option>
+  </select>
+
+  <select id="seasonStudentFilter">
+    <option value="">全部學生</option>
+  </select>
+
+  <select id="seasonBilledFilter">
+    <option value="">全部開單狀態</option>
+    <option value="billed">✅ 已開單</option>
+    <option value="unbilled">⬜ 未開單</option>
+  </select>
+
+</div>
+
+<div id="seasonStats">
+  📊 季收統計載入中...
+</div>
+
+<div id="seasonList">
+  季收資料載入中...
+</div>
+
+
+<div class="filters" style="margin-bottom: 20px;">
+      
+  <select id="seasonGradeFilter">
+    <option value="">全部年級</option>
+    <option value="一年級">一年級</option>
+    <option value="二年級">二年級</option>
+    <option value="三年級">三年級</option>
+    <option value="四年級">四年級</option>
+    <option value="五年級">五年級</option>
+    <option value="六年級">六年級</option>
+    <option value="國一">國一</option>
+    <option value="國二">國二</option>
+    <option value="國三">國三</option>
+    <option value="高一">高一</option>
+    <option value="高二">高二</option>
+    <option value="高三">高三</option>
   </select>
 
   <select id="seasonStudentFilter">
