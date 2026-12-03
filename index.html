@@ -121,7 +121,48 @@
 .monthly-form input[type="checkbox"] {
   margin-right: 6px;
 }
+    
+.monthly-form input[type="date"],
+.monthly-form input[type="number"],
+.monthly-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  background: white;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
 
+.monthly-form input[type="date"]:focus,
+.monthly-form input[type="number"]:focus,
+.monthly-form textarea:focus {
+  border-color: #999999;
+}
+
+#saveSeasonBtn,
+#cancelSeasonBtn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#saveSeasonBtn {
+  background: #333333;
+  color: white;
+}
+
+#cancelSeasonBtn {
+  background: #eeeeee;
+  color: #444444;
+  margin-left: 8px;
+}
+    
 #saveMonthlyBtn,
 #cancelMonthlyBtn {
   margin-top: 18px;
