@@ -1110,7 +1110,7 @@ updateSeasonStats(seasonFeesData);
         console.error(error);
 
         loading.classList.add('error');
-        loading.innerHTML = '❌ 資料讀取失敗';
+        loading.innerHTML = '❌ ' + error.message;
 
       }
     }
