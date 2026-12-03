@@ -574,10 +574,20 @@
       
  <h3>➕ 新增月收</h3>
 
-  <label for="monthlyStudent">學生</label>
-  <select id="monthlyStudent">
-    <option value="">請選擇學生</option>
-  </select>
+  <label for="monthlyStudentSearch">👤 學生</label>
+
+<input
+  type="text"
+  id="monthlyStudentSearch"
+  placeholder="🔍 輸入學生姓名搜尋"
+  autocomplete="off"
+>
+
+<select id="monthlyStudent" style="display:none;">
+  <option value="">請選擇學生</option>
+</select>
+
+<div id="monthlyStudentSearchResults"></div>
 
       <label for="monthlyYear">收費年份</label>
 <select id="monthlyYear">
@@ -1266,44 +1276,173 @@ updateSeasonStats(seasonFeesData);
 
     function renderStudentOptions() {
 
-  // 月收新增表單的學生選單
+  // =========================
+  // 月收新增表單
+  // =========================
+
   const studentSelect =
     document.getElementById('monthlyStudent');
 
+  const studentSearch =
+    document.getElementById('monthlyStudentSearch');
+
+  const studentSearchResults =
+    document.getElementById('monthlyStudentSearchResults');
+
+
+  // 隱藏的學生選單仍然保留
   studentSelect.innerHTML =
     '<option value="">請選擇學生</option>';
 
-  // 季收管理的學生篩選選單
+
+  // 建立月收搜尋功能
+  if (
+    studentSearch &&
+    studentSearchResults &&
+    !studentSearch.dataset.bound
+  ) {
+
+    studentSearch.dataset.bound = 'true';
+
+    studentSearch.addEventListener(
+      'input',
+      function () {
+
+        const keyword =
+          studentSearch.value
+            .trim()
+            .toLowerCase();
+
+        studentSearchResults.innerHTML = '';
+
+        if (!keyword) {
+          return;
+        }
+
+        const matchedStudents =
+          studentsData.filter(student =>
+            (student.name || '')
+              .toLowerCase()
+              .includes(keyword)
+          );
+
+        if (matchedStudents.length === 0) {
+
+          studentSearchResults.innerHTML = `
+            <div style="
+              padding:10px;
+              color:#888;
+              background:#fff;
+              border:1px solid #ddd;
+              border-radius:8px;
+              margin-top:6px;
+            ">
+              找不到符合的學生
+            </div>
+          `;
+
+          return;
+        }
+
+
+        matchedStudents.forEach(student => {
+
+          const result =
+            document.createElement('button');
+
+          result.type = 'button';
+
+          result.style.width = '100%';
+          result.style.textAlign = 'left';
+          result.style.padding = '10px 12px';
+          result.style.marginTop = '6px';
+          result.style.border = '1px solid #ddd';
+          result.style.borderRadius = '8px';
+          result.style.background = '#fff';
+          result.style.cursor = 'pointer';
+          result.style.fontSize = '14px';
+
+          result.textContent =
+            `${student.name}｜${student.grade || '未設定年級'}`;
+
+
+          result.addEventListener(
+            'click',
+            function () {
+
+              // 寫入真正的學生 ID
+              studentSelect.value =
+                student.id;
+
+              // 搜尋框顯示選中的學生
+              studentSearch.value =
+                `${student.name}｜${student.grade || '未設定年級'}`;
+
+              // 清除搜尋結果
+              studentSearchResults.innerHTML = '';
+
+            }
+          );
+
+
+          studentSearchResults.appendChild(result);
+
+        });
+
+      }
+    );
+
+  }
+
+
+  // =========================
+  // 季收管理的學生篩選
+  // =========================
+
   const seasonStudentFilter =
     document.getElementById('seasonStudentFilter');
 
   seasonStudentFilter.innerHTML =
     '<option value="">全部學生</option>';
 
+
+  // =========================
+  // 所有學生資料
+  // =========================
+
   studentsData.forEach(student => {
 
-    // 月收選單
-    const option = document.createElement('option');
+    // 月收隱藏選單
+    const option =
+      document.createElement('option');
 
-    option.value = student.id;
+    option.value =
+      student.id;
+
     option.textContent =
       `${student.name}｜${student.grade || '未設定年級'}`;
 
     studentSelect.appendChild(option);
 
-    // 季收篩選選單
-    const seasonOption = document.createElement('option');
 
-    seasonOption.value = student.id;
+    // 季收篩選選單
+    const seasonOption =
+      document.createElement('option');
+
+    seasonOption.value =
+      student.id;
+
     seasonOption.textContent =
       `${student.name}｜${student.grade || '未設定年級'}`;
 
-    seasonStudentFilter.appendChild(seasonOption);
+    seasonStudentFilter.appendChild(
+      seasonOption
+    );
 
   });
 
 }
-
+    
     function renderSeasonStudentOptions() {
 
   const seasonStudent =
