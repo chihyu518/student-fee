@@ -907,9 +907,16 @@
     <option value="高三">高三</option>
   </select>
 
-  <select id="seasonStudentFilter">
-    <option value="">全部學生</option>
-  </select>
+  <label for="seasonStudentSearch">👤 學生</label>
+
+<input
+  type="text"
+  id="seasonStudentSearch"
+  placeholder="🔍 輸入學生姓名搜尋"
+  autocomplete="off"
+>
+
+<div id="seasonStudentSearchResults"></div>
 
   <select id="seasonBilledFilter">
     <option value="">全部開單狀態</option>
@@ -946,9 +953,20 @@
     <option value="高三">高三</option>
   </select>
 
-  <select id="seasonStudentFilter">
-    <option value="">全部學生</option>
-  </select>
+  <label for="seasonStudentSearch">👤 學生</label>
+
+<input
+  type="text"
+  id="seasonStudentSearch"
+  placeholder="🔍 輸入學生姓名搜尋"
+  autocomplete="off"
+>
+
+<select id="seasonStudentFilter" style="display:none;">
+  <option value="">全部學生</option>
+</select>
+
+<div id="seasonStudentSearchResults"></div>
 
       <select id="seasonBilledFilter">
   <option value="">全部開單狀態</option>
