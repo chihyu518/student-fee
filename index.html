@@ -1661,6 +1661,116 @@ if (
   }).join('');
 }
 
+    // =========================
+// 季收學生搜尋
+// =========================
+
+const seasonStudentSearch =
+  document.getElementById('seasonStudentSearch');
+
+const seasonStudentSearchResults =
+  document.getElementById('seasonStudentSearchResults');
+
+if (
+  seasonStudentSearch &&
+  seasonStudentSearchResults
+) {
+
+  seasonStudentSearch.addEventListener(
+    'input',
+    function () {
+
+      const keyword =
+        seasonStudentSearch.value
+          .trim()
+          .toLowerCase();
+
+      seasonStudentSearchResults.innerHTML = '';
+
+      if (!keyword) {
+        return;
+      }
+
+      const matchedStudents =
+        studentsData.filter(student =>
+          (student.name || '')
+            .toLowerCase()
+            .includes(keyword)
+        );
+
+      if (matchedStudents.length === 0) {
+
+        seasonStudentSearchResults.innerHTML = `
+          <div style="
+            padding:10px;
+            color:#888;
+            background:#fff;
+            border:1px solid #ddd;
+            border-radius:8px;
+            margin-top:6px;
+          ">
+            找不到符合的學生
+          </div>
+        `;
+
+        return;
+      }
+
+      matchedStudents.forEach(student => {
+
+        const result =
+          document.createElement('button');
+
+        result.type = 'button';
+
+        result.style.width = '100%';
+        result.style.textAlign = 'left';
+        result.style.padding = '10px 12px';
+        result.style.marginTop = '6px';
+        result.style.border = '1px solid #ddd';
+        result.style.borderRadius = '8px';
+        result.style.background = '#fff';
+        result.style.cursor = 'pointer';
+        result.style.fontSize = '14px';
+
+        result.textContent =
+          `${student.name}｜${student.grade || '未設定年級'}`;
+
+        result.addEventListener(
+          'click',
+          function () {
+
+            // 寫入真正的季收學生 ID
+            const seasonStudentFilter =
+              document.getElementById(
+                'seasonStudentFilter'
+              );
+
+            seasonStudentFilter.value =
+              student.id;
+
+            // 搜尋框顯示選中的學生
+            seasonStudentSearch.value =
+              `${student.name}｜${student.grade || '未設定年級'}`;
+
+            // 清除搜尋結果
+            seasonStudentSearchResults.innerHTML = '';
+
+            // 重新篩選季收資料
+            filterSeasonFees();
+
+          }
+        );
+
+        seasonStudentSearchResults.appendChild(result);
+
+      });
+
+    }
+  );
+
+}
+    
     function updateSeasonStats(seasonFees) {
 
   const stats = document.getElementById('seasonStats');
