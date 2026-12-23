@@ -433,6 +433,182 @@
         font-size: 27px;
       }
     }
+
+    /* =========================
+   季收篩選區美化
+========================= */
+
+#seasonGradeFilter,
+#seasonStudentSearch,
+#seasonBilledFilter {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #e0e4e9;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #333333;
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#seasonGradeFilter,
+#seasonBilledFilter {
+  cursor: pointer;
+}
+
+#seasonStudentSearch::placeholder {
+  color: #9ca3af;
+}
+
+#seasonGradeFilter:focus,
+#seasonStudentSearch:focus,
+#seasonBilledFilter:focus {
+  border-color: #94abc5;
+  box-shadow: 0 0 0 3px rgba(148, 171, 197, 0.15);
+}
+
+#seasonStudentSearchResults:empty {
+  display: none;
+}
+
+#seasonStudentSearchResults {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+#seasonStudentSearchResults button:hover {
+  background: #eef3f8 !important;
+}
+
+label[for="seasonStudentSearch"] {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+    /* =========================
+   季收篩選區排版
+========================= */
+
+.filters.season-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #f7f8fa;
+  border: 1px solid #e9edf2;
+  border-radius: 16px;
+  align-items: center;
+}
+
+.season-filters label,
+#seasonStudentSearch,
+#seasonStudentSearchResults {
+  grid-column: 1 / -1;
+}
+
+#seasonGradeFilter {
+  grid-column: 1;
+  grid-row: 4;
+}
+
+#seasonBilledFilter {
+  grid-column: 2;
+  grid-row: 4;
+}
+
+@media (max-width: 600px) {
+  .filters.season-filters {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  #seasonGradeFilter,
+  #seasonBilledFilter {
+    font-size: 14px;
+    padding: 10px;
+  }
+}
+
+    /* =========================
+   季收統計卡片
+========================= */
+
+#seasonStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.season-stat-card {
+  padding: 18px;
+  border-radius: 14px;
+  min-width: 0;
+}
+
+.season-stat-label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.season-stat-number {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.season-stat-unit {
+  font-size: 13px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.season-stat-total {
+  background: #edf2fa;
+  color: #47658d;
+}
+
+.season-stat-lessons {
+  background: #f0edf8;
+  color: #79669c;
+}
+
+.season-stat-billed {
+  background: #eaf4ee;
+  color: #477b60;
+}
+
+.season-stat-unbilled {
+  background: #fbf2e5;
+  color: #a27a40;
+}
+
+@media (max-width: 750px) {
+  #seasonStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .season-stat-card {
+    padding: 14px;
+  }
+
+  .season-stat-number {
+    font-size: 24px;
+  }
+}
+    
   </style>
 </head>
 
@@ -889,7 +1065,7 @@
 
 </div>
 
-<div class="filters" style="margin-bottom:20px;">
+<div class="filters season-filters">
 
   <select id="seasonGradeFilter">
     <option value="">全部年級</option>
@@ -1605,13 +1781,35 @@ if (
   );
 
   stats.innerHTML = `
-    📊 季收：${total} 筆　
-    📚 堂數：${lessons} 堂　
-    ✅ 已開單：${billed} 筆　
-    ⬜ 未開單：${unbilled} 筆
+    <div class="season-stat-card season-stat-total">
+      <div class="season-stat-label">📊 季收筆數</div>
+      <div class="season-stat-number">
+        ${total}<span class="season-stat-unit">筆</span>
+      </div>
+    </div>
+
+    <div class="season-stat-card season-stat-lessons">
+      <div class="season-stat-label">📚 總堂數</div>
+      <div class="season-stat-number">
+        ${lessons}<span class="season-stat-unit">堂</span>
+      </div>
+    </div>
+
+    <div class="season-stat-card season-stat-billed">
+      <div class="season-stat-label">✅ 已開單</div>
+      <div class="season-stat-number">
+        ${billed}<span class="season-stat-unit">筆</span>
+      </div>
+    </div>
+
+    <div class="season-stat-card season-stat-unbilled">
+      <div class="season-stat-label">🕒 未開單</div>
+      <div class="season-stat-number">
+        ${unbilled}<span class="season-stat-unit">筆</span>
+      </div>
+    </div>
   `;
 }
-
   
     function renderSeasonFees(seasonFees) {
 
