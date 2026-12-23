@@ -1366,13 +1366,6 @@ updateSeasonStats(seasonFeesData);
   // 季收管理的學生篩選
   // =========================
 
-  const seasonStudentFilter =
-    document.getElementById('seasonStudentFilter');
-
-  seasonStudentFilter.innerHTML =
-    '<option value="">全部學生</option>';
-
-
   // =========================
   // 所有學生資料
   // =========================
@@ -1390,25 +1383,6 @@ updateSeasonStats(seasonFeesData);
       `${student.name}｜${student.grade || '未設定年級'}`;
 
     studentSelect.appendChild(option);
-
-
-    // ========================
-// 季收學生搜尋功能
-// ========================
-    
-    // 季收篩選選單
-    const seasonOption =
-      document.createElement('option');
-
-    seasonOption.value =
-      student.id;
-
-    seasonOption.textContent =
-      `${student.name}｜${student.grade || '未設定年級'}`;
-
-    seasonStudentFilter.appendChild(
-      seasonOption
-    );
 
   });
 
@@ -1508,6 +1482,7 @@ updateSeasonStats(seasonFeesData);
 // 季收學生搜尋
 // =========================
 
+
 const seasonStudentSearch =
   document.getElementById('seasonStudentSearch');
 
@@ -1528,14 +1503,21 @@ if (
           .trim()
           .toLowerCase();
 
+      seasonStudentSearch.dataset.studentId = '';
+
       seasonStudentSearchResults.innerHTML = '';
 
       if (!keyword) {
+        filterSeasonFees();
         return;
       }
 
+      const selectedGrade =
+        document.getElementById('seasonGradeFilter').value;
+
       const matchedStudents =
         studentsData.filter(student =>
+          (!selectedGrade || student.grade === selectedGrade) &&
           (student.name || '')
             .toLowerCase()
             .includes(keyword)
@@ -1583,23 +1565,14 @@ if (
           'click',
           function () {
 
-            // 寫入真正的季收學生 ID
-            const seasonStudentFilter =
-              document.getElementById(
-                'seasonStudentFilter'
-              );
-
-            seasonStudentFilter.value =
+            seasonStudentSearch.dataset.studentId =
               student.id;
 
-            // 搜尋框顯示選中的學生
             seasonStudentSearch.value =
               `${student.name}｜${student.grade || '未設定年級'}`;
 
-            // 清除搜尋結果
             seasonStudentSearchResults.innerHTML = '';
 
-            // 重新篩選季收資料
             filterSeasonFees();
 
           }
@@ -1755,38 +1728,41 @@ if (
   renderMonthlyFees(filteredFees);
 }
 
-    function filterSeasonFees() {
+    
+function filterSeasonFees() {
 
   const selectedGrade =
     document.getElementById('seasonGradeFilter').value;
 
   const selectedStudent =
-    document.getElementById('seasonStudentFilter').value;
+    document.getElementById('seasonStudentSearch')
+      .dataset.studentId || '';
 
-        const selectedBilled =
+  const selectedBilled =
     document.getElementById('seasonBilledFilter').value;
-      
+
   const filteredFees = seasonFeesData.filter(item => {
 
     const matchGrade =
       !selectedGrade || item.grade === selectedGrade;
 
     const matchStudent =
-  !selectedStudent || item.studentId === selectedStudent;
+      !selectedStudent || item.studentId === selectedStudent;
 
-const matchBilled =
-  !selectedBilled ||
-  (selectedBilled === 'billed' && item.billed) ||
-  (selectedBilled === 'unbilled' && !item.billed);
+    const matchBilled =
+      !selectedBilled ||
+      (selectedBilled === 'billed' && item.billed) ||
+      (selectedBilled === 'unbilled' && !item.billed);
 
-return matchGrade && matchStudent && matchBilled;
+    return matchGrade && matchStudent && matchBilled;
 
   });
 
   renderSeasonFees(filteredFees);
   updateSeasonStats(filteredFees);
+
 }
-    
+   
         function showPage(pageId, button) {
 
       document.querySelectorAll('.page').forEach(page => {
@@ -1812,40 +1788,6 @@ document
 
 document
   .getElementById('seasonGradeFilter')
-  .addEventListener('change', function () {
-
-    const selectedGrade = this.value;
-
-    const seasonStudentFilter =
-      document.getElementById('seasonStudentFilter');
-
-    seasonStudentFilter.innerHTML =
-      '<option value="">全部學生</option>';
-
-    studentsData
-      .filter(student =>
-        !selectedGrade || student.grade === selectedGrade
-      )
-      .forEach(student => {
-
-        const option =
-          document.createElement('option');
-
-        option.value = student.id;
-
-        option.textContent =
-          `${student.name}｜${student.grade || '未設定年級'}`;
-
-        seasonStudentFilter.appendChild(option);
-
-      });
-
-    filterSeasonFees();
-
-  });
-
-document
-  .getElementById('seasonStudentFilter')
   .addEventListener('change', filterSeasonFees);
 
 document
